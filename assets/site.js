@@ -21,9 +21,19 @@ if(form){
   sb.disabled=true;sb.firstChild.textContent='Sending… ';st.textContent='';st.className='form-status';
   fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form)})
   .then(function(r){return r.json()})
-  .then(function(d){if(!d.success)throw new Error(d.message);st.textContent='Message sent. We\u2019ll be in touch soon.';form.reset();})
+  .then(function(d){if(!d.success)throw new Error(d.message);track('contact_form_submit',{form_id:'contact-form'});st.textContent='Message sent. We\u2019ll be in touch soon.';form.reset();})
   .catch(function(){st.textContent='Something went wrong. Please try again or call (423) 314-5206.';st.className='form-status error';})
   .then(function(){sb.disabled=false;sb.firstChild.textContent='Send Message ';});
  });
 }
+
+/* GA4 events: phone clicks, email clicks, successful contact-form submits */
+function track(name,params){if(typeof window.gtag==='function'){window.gtag('event',name,params||{})}}
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+ if(!a)return;
+ var h=a.getAttribute('href');
+ if(h.indexOf('tel:')===0){track('phone_click',{link_url:h,page_location:location.href})}
+ else{track('email_click',{link_url:h,page_location:location.href})}
+});
 })();

@@ -1,0 +1,7 @@
+# Old URLs that now 404 (still get impressions in Search Console)
+/showcase         /work/    301
+/showcase/        /work/    301
+/meeting          /#cta     301
+/meeting/         /#cta     301
+/privacy-policy   /privacy  301
+/privacy-policy/  /privacy  301
