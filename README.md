@@ -42,4 +42,4 @@ Drop `index.html` (and any assets) into any static host — Netlify, Vercel, Git
 - One `<h1>` per page, unique title + meta description, canonical, Open Graph + Twitter tags on every page
 - JSON-LD: homepage `@graph` with `Organization`, `WebSite`, `LocalBusiness`/`ProfessionalService` (name, phone, email, city-level address, `areaServed`, hours, service catalog), `WebPage`, `BreadcrumbList`, `FAQPage`; inner pages keep their `Service`/`BlogPosting`/`FAQPage` blocks and all have a `BreadcrumbList`
 - `sitemap.xml` (all 23 indexable URLs; privacy and terms stay `noindex` as before) and `robots.txt`
-- NAP is identical everywhere: **Thread & Pixel · Chattanooga, TN · (423) 314-5206 · hello@threadandpixel.com**
+- NAP is identical everywhere: **Thread & Pixel · Chattanooga, TN · (239) 315-2026 · hello@threadandpixel.com**
