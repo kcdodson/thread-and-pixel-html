@@ -22,7 +22,7 @@ if(form){
   fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(form)})
   .then(function(r){return r.json()})
   .then(function(d){if(!d.success)throw new Error(d.message);track('contact_form_submit',{form_id:'contact-form'});st.textContent='Message sent. We\u2019ll be in touch soon.';form.reset();})
-  .catch(function(){st.textContent='Something went wrong. Please try again or call (423) 314-5206.';st.className='form-status error';})
+  .catch(function(){st.textContent='Something went wrong. Please try again or call (239) 315-2026.';st.className='form-status error';})
   .then(function(){sb.disabled=false;sb.firstChild.textContent='Send Message ';});
  });
 }
