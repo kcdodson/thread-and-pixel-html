@@ -1,9 +1,13 @@
-# Old URLs that now 404 (still get impressions in Search Console)
+# Preserved legacy redirects
 /showcase         /work/    301
 /showcase/        /work/    301
-/meeting          /#cta     301
-/meeting/         /#cta     301
+/meeting          /apply/   301
+/meeting/         /apply/   301
 /privacy-policy   /privacy  301
 /privacy-policy/  /privacy  301
-/faqs             /#faq     301
-/faqs/            /#faq     301
+/faqs             /growth-audit/ 301
+/faqs/            /growth-audit/ 301
+/contact          /apply/   301
+/contact/         /apply/   301
+/audit            /growth-audit/ 301
+/audit/           /growth-audit/ 301
