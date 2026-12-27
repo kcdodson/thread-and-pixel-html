@@ -129,7 +129,7 @@ background-size:16px 16px,100% 100%;padding:clamp(64px,8vw,120px) 0 clamp(72px,9
 @keyframes sew{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1;transform:none}}
 
 /* fact strip under hero */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sand);background:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--sand);background:var(--paper)}
 .stat{padding:30px 26px 34px 0;border-right:1px dashed var(--line)}
 .stat:last-child{border-right:0}
 .stat+.stat{padding-left:26px}
@@ -154,8 +154,8 @@ main>section:not(.hero):not(.dark),main>div>section{counter-increment:sec}
 .stitch{height:2px;background:var(--stitch)}
 
 /* editorial ruled cards (not boxes) */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink);counter-reset:card}
-.card{counter-increment:card;padding:34px 30px 38px 0;border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:13px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);counter-reset:card}
+.card{counter-increment:card;min-width:0;padding:34px 30px 38px 0;border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:13px;position:relative}
 .card:nth-child(3n+2),.card:nth-child(3n){padding-left:30px;border-left:1px dashed var(--line)}
 .card::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--stitch);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .card:hover::after,.card:focus-within::after{transform:scaleX(1)}
@@ -169,22 +169,22 @@ main>section:not(.hero):not(.dark),main>div>section{counter-increment:sec}
 .card p a:hover{color:var(--copper);text-decoration:underline;text-decoration-style:dashed}
 .card p a:hover::after{transform:translateX(4px)}
 .card .tag{align-self:flex-start}
-.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid-2 .card:nth-child(3n+2),.grid-2 .card:nth-child(3n){padding-left:0;border-left:0}
 .grid-2 .card:nth-child(even){padding-left:30px;border-left:1px dashed var(--line)}
-.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid-4 .card:nth-child(3n+2),.grid-4 .card:nth-child(3n){padding-left:0;border-left:0}
 .grid-4 .card:not(:nth-child(4n+1)){padding-left:28px;border-left:1px dashed var(--line)}
 
 /* system: four steps, stronger */
-.system-sec .grid{grid-template-columns:repeat(4,1fr)}
+.system-sec .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .system-sec .card:nth-child(3n+2),.system-sec .card:nth-child(3n){padding-left:0;border-left:0}
 .system-sec .card:not(:first-child){padding-left:28px;border-left:1px dashed var(--line)}
 .system-sec .card h3{font-size:30px}
 .system-sec .card-num{font-size:13px}
 
 /* pricing: hierarchy, audit featured */
-.pricing-sec .grid{grid-template-columns:repeat(4,1fr);border-top:0;gap:22px}
+.pricing-sec .grid{grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;gap:22px;align-items:stretch}
 .pricing-sec .card{background:#fff;border:1px solid var(--sand);padding:34px 28px 36px;box-shadow:0 1px 0 rgba(28,26,21,.04)}
 .pricing-sec .card:nth-child(n){padding-left:28px;border-left:1px solid var(--sand)}
 .pricing-sec .card::before{content:"";position:absolute;inset:8px;border:1px dashed var(--sand);pointer-events:none}
@@ -194,24 +194,24 @@ main>section:not(.hero):not(.dark),main>div>section{counter-increment:sec}
 .pricing-sec .card:first-child h3{color:var(--linen)}
 .pricing-sec .card:first-child .card-num{color:var(--copper2)}
 .pricing-sec .card:first-child p a{color:var(--copper2)}
-.price{display:block;font:300 clamp(33px,2.7vw,44px)/1.05 var(--serif);white-space:nowrap;letter-spacing:-.03em;color:var(--forest);margin:6px 0 14px}
+.price{display:block;font:300 clamp(30px,2.15vw,38px)/1.08 var(--serif);letter-spacing:-.03em;color:var(--forest);margin:6px 0 14px;overflow-wrap:break-word}
 .pricing-sec .card:first-child .price{color:var(--linen)}
 .price small{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--copper);display:block;margin-bottom:8px}
 .pricing-sec .card:first-child .price small{color:var(--copper2)}
 
 /* fit / not fit contrast */
-.fit-sec .grid{grid-template-columns:repeat(3,1fr)}
+.fit-sec .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fit-sec .card:nth-child(2){background:var(--linen)}
 .fit-sec .card:nth-child(2) h3{color:var(--muted)}
 
 /* trades index rows */
-.trades-sec .grid{grid-template-columns:repeat(2,1fr)}
+.trades-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .trades-sec .card:nth-child(3n+2),.trades-sec .card:nth-child(3n){padding-left:0;border-left:0}
 .trades-sec .card:nth-child(even){padding-left:36px;border-left:1px dashed var(--line)}
 .trades-sec .card h3{font-size:clamp(26px,2.6vw,36px)}
 
 /* work concept previews */
-.work-sec .grid{grid-template-columns:repeat(2,1fr);gap:28px;border-top:0}
+.work-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:0}
 .work-sec .card{background:#fff;border:1px solid var(--sand);padding:0 0 30px;overflow:hidden}
 .work-sec .card:nth-child(n){padding-left:0;border-left:1px solid var(--sand)}
 .work-sec .card>*{margin-left:28px;margin-right:28px}
@@ -308,7 +308,7 @@ footer.site address{font-style:normal;display:grid;gap:6px;margin-top:18px}
  nav.main ul{gap:20px}
  .foot-grid{grid-template-columns:1fr 1fr 1fr}
  .foot-grid>:first-child{grid-column:1/-1}
- .pricing-sec .grid,.system-sec .grid{grid-template-columns:repeat(2,1fr)}
+ .pricing-sec .grid,.system-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pricing-sec .card:first-child{transform:none}
  .system-sec .card:nth-child(odd){padding-left:0;border-left:0}
  .system-sec .card:nth-child(even){padding-left:28px;border-left:1px dashed var(--line)}
@@ -326,7 +326,7 @@ footer.site address{font-style:normal;display:grid;gap:6px;margin-top:18px}
  .apply-aside{position:relative;top:0}
  .sec-head{grid-template-columns:1fr;gap:6px}
  .sec-label{padding-top:0}
- .grid,.fit-sec .grid{grid-template-columns:repeat(2,1fr)}
+ .grid,.fit-sec .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .card:nth-child(n){padding-left:0;border-left:0}
  .card:nth-child(even){padding-left:28px;border-left:1px dashed var(--line)}
  .trades-sec .card:nth-child(even){padding-left:28px}
